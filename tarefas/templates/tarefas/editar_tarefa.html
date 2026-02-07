@@ -1,0 +1,33 @@
+{% extends 'tarefas/base.html' %}
+
+{% block titulo %}Editar Tarefa{% endblock %}
+
+{% block conteudo %}
+    <h2>Editar Tarefa: {{ tarefa.titulo }}</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 15px;">
+            <label>Título:</label>
+            {{ form.titulo }}
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>Descrição:</label>
+            {{ form.descricao }}
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label>
+                {{ form.concluida }}
+                Marcar como concluída
+            </label>
+        </div>
+        
+        <button type="submit" style="padding: 10px 20px; background-color: #ffc107; color: white; border: none; cursor: pointer;">
+            Salvar Alterações
+        </button>
+        <a href="{% url 'home' %}" style="margin-left: 10px;">Cancelar</a>
+    </form>
+{% endblock %}

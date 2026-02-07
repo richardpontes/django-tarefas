@@ -1,0 +1,37 @@
+{% extends 'tarefas/base.html' %}
+
+{% block titulo %}Página Inicial - Tarefas{% endblock %}
+
+{% block conteudo %}
+    <h2>Bem-vindo, {{ nome|upper }}!</h2>
+    <p>Você está aprendendo {{ curso|title }}.</p>
+    
+    <a href="{% url 'nova_tarefa' %}" style="display: inline-block; padding: 10px 20px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px; margin-bottom: 20px;">
+        + Adicionar Nova Tarefa
+    </a>
+    
+    <h3>Suas tarefas ({{ tarefas|length }} no total):</h3>
+    <ul>
+        {% for tarefa in tarefas %}
+            <li>
+                <strong>Tarefa {{ forloop.counter }}:</strong> {{ tarefa.titulo }}
+                <!--<strong>Tarefa ID {{ tarefa.id }}:</strong> {{ tarefa.titulo }}-->
+                {% if forloop.first %}
+                    <span style="color: blue;"> (Primeira!)</span>
+                {% endif %}
+                {% if forloop.last %}
+                    <span style="color: red;"> (Última!)</span>
+                {% endif %}
+                
+                <a href="{% url 'editar_tarefa' tarefa.id %}" style="margin-left: 10px; color: orange;">[Editar]</a>
+                <a href="{% url 'deletar_tarefa' tarefa.id %}" style="margin-left: 10px; color: red;">[Deletar]</a>
+            </li>
+        {% endfor %}
+    </ul>
+    
+    {% if concluidas >= 2 %}
+        <p style="color: green;">Parabéns! Você está indo muito bem!</p>
+    {% else %}
+        <p style="color: orange;">Continue estudando!</p>
+    {% endif %}
+{% endblock %}

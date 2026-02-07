@@ -1,0 +1,20 @@
+{% extends 'tarefas/base.html' %}
+
+{% block titulo %}Deletar Tarefa{% endblock %}
+
+{% block conteudo %}
+    <h2>Confirmar Exclusão</h2>
+    
+    <p>Você tem certeza que deseja deletar a tarefa:</p>
+    <p style="font-size: 20px; font-weight: bold; color: red;">{{ tarefa.titulo }}</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="padding: 10px 20px; background-color: #dc3545; color: white; border: none; cursor: pointer;">
+            Sim, Deletar
+        </button>
+        <a href="{% url 'home' %}" style="margin-left: 10px; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; display: inline-block;">
+            Cancelar
+        </a>
+    </form>
+{% endblock %}
