@@ -17,14 +17,24 @@
         nav {
             background-color: #555;
             padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         nav a {
             color: white;
             margin: 0 15px;
             text-decoration: none;
         }
+        .nav-left {
+            display: flex;
+        }
+        .nav-right {
+            color: white;
+        }
         main {
             padding: 20px;
+            margin-bottom: 60px;
         }
         footer {
             background-color: #333;
@@ -43,13 +53,27 @@
     </header>
     
     <nav>
-        <a href="{% url 'home' %}">Início</a>
-        <a href="{% url 'sobre' %}">Sobre</a>
+        <div class="nav-left">
+            <a href="{% url 'home' %}">Início</a>
+            <a href="{% url 'sobre' %}">Sobre</a>
+        </div>
+        <div class="nav-right">
+            {% if user.is_authenticated %}
+                Olá, {{ user.username }} | 
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background: none; border: none; color: white; cursor: pointer; text-decoration: underline;">
+                        Sair
+                    </button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Entrar</a> | <a href="{% url 'cadastro' %}">Cadastrar</a>
+            {% endif %}
+        </div>
     </nav>
     
     <main>
         {% block conteudo %}
-        <!-- O conteúdo específico de cada página vai aqui -->
         {% endblock %}
     </main>
     

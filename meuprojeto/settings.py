@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'tarefas',
+    'usuarios',  # <-- adiciona aqui
 ]
 
 MIDDLEWARE = [
@@ -116,3 +117,16 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# URLs de redirecionamento após login/logout
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/usuarios/login/'
+LOGIN_URL = '/usuarios/login/'
+
+'''
+Explicação:
+
+LOGIN_REDIRECT_URL = para onde vai após fazer login (home)
+LOGOUT_REDIRECT_URL = para onde vai após logout (página de login)
+LOGIN_URL = página de login padrão
+'''
